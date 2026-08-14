@@ -3,11 +3,10 @@
 #include <SPI.h>
 #include <SD.h>
 #include <SerialFlash.h>
-#include "AudioSampleIr.h"
 #include "filter_convolutionUP.h" // Uniformly Partitioned Library https://github.com/bmillier/FFT-Convolution-Filter-Uniformly-partitioned
 
 // GUItool: begin automatically generated code
-AudioPlaySdWav           playWav1;       // Simulated Input (Source A)
+AudioInputUSB           playWav1;       // Simulated Input (Source A)
 AudioInputI2S            i2s_in;         // Microphone Input (Source B)
 AudioMixer4              mixer1;         // Input Selector
 AudioFilterConvolutionUP convolution1;   // Partitioned Convolution Engine
@@ -77,8 +76,6 @@ void loadImpulseFromSD(const char* filename) {
 
   int total_samples_loaded = 0;
   
-  int pointerPosition = 44;
-
   // Read loop
   for (int i=0; i < max_samples; i += 128) {
      int bytes_read = file.read(read_buf, 128 * sizeof(int16_t));
