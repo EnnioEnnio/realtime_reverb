@@ -3,6 +3,7 @@
 #include <SPI.h>
 #include <SD.h>
 #include <SerialFlash.h>
+#include "AudioSampleIr.h"
 #include "filter_convolutionUP.h" // Uniformly Partitioned Library https://github.com/bmillier/FFT-Convolution-Filter-Uniformly-partitioned
 
 // GUItool: begin automatically generated code
@@ -16,9 +17,9 @@ AudioOutputI2S           i2s_out;        // Headphone Output
 
 // Connections
 // 1. Inputs to Mixer
-// AudioConnection          patchCord1(playWav1, 0, mixer1, 0); // SD Left -> Mixer Ch0 (DISABLED - using mic)
-// AudioConnection          patchCord2(playWav1, 1, mixer1, 1); // SD Right -> Mixer Ch1 (DISABLED - using mic)
-AudioConnection          patchCord2mic(i2s_in, 0, mixer1, 1); // Mic Left -> Mixer Ch1
+AudioConnection          patchCord1(playWav1, 0, mixer1, 0); // SD Left -> Mixer Ch0 (DISABLED - using mic)
+AudioConnection          patchCord2(playWav1, 1, mixer1, 1); // SD Right -> Mixer Ch1 (DISABLED - using mic)
+// AudioConnection          patchCord2mic(i2s_in, 0, mixer1, 1); // Mic Left -> Mixer Ch1
 
 // 2. Wet Path (Through Convolution)
 AudioConnection          patchCord3(mixer1, 0, convolution1, 0); // Mixer Output -> Convolution Left Input
@@ -76,6 +77,8 @@ void loadImpulseFromSD(const char* filename) {
 
   int total_samples_loaded = 0;
   
+  int pointerPosition = 44;
+
   // Read loop
   for (int i=0; i < max_samples; i += 128) {
      int bytes_read = file.read(read_buf, 128 * sizeof(int16_t));
@@ -147,7 +150,7 @@ unsigned long last_ram_print = 0;
 void loop() {
   // Loop the test file (Commented out - using live mic input)
   // if (playWav1.isPlaying() == false) {
-  //   playWav1.play("SDTEST.WAV");
+  //   playWav1.play("SDTEST1.WAV");
   //   delay(10);
   // }
 
