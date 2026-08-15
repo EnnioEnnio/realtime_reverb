@@ -120,7 +120,8 @@ void setup() {
 
   // Init Convolution Engine
   // begin(status, gain, fftout_ptr, num_partitions)
-  convolution1.begin(1, 0.05, (float32_t *)fftout, MAX_PARTITIONS);
+  // convolution1.begin(1, 0.05, (float32_t *)fftout, MAX_PARTITIONS);
+  convolution1.begin(1, 0.2, (float32_t *)fftout, MAX_PARTITIONS);
   Serial.println("Uniformly Partitioned Convolution Initialized.");
 
   // Mixer Configuration (Input Select)
