@@ -36,7 +36,7 @@ public:
   virtual void update(void);
   void passThrough(int stat);
   void impulse(const float32_t *coefs,float32_t *maskgen,int size);
-  
+  void audioGain(float32_t gain);
 private:
   audio_block_t *inputQueueArray[2];  
   

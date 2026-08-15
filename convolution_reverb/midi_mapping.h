@@ -1,0 +1,32 @@
+#define SHIFT 27
+#define SLIDER 1
+
+#define DAW_MENU 28
+#define DAW_MENU_PUSH 118
+#define DAW_1 86
+#define DAW_2 87
+#define DAW_3 89
+#define DAW_4 90
+#define DAW_5 110
+#define DAW_6 111
+#define DAW_7 116
+#define DAW_8 117
+#define DAW_SLIDE_1 14
+#define DAW_SLIDE_2 15
+#define DAW_SLIDE_3 30
+#define DAW_SLIDE_4 31
+
+#define ARTURIA_MENU 114
+#define ARTURIA_MENU_PUSH 115
+#define ARTURIA_1 74
+#define ARTURIA_2 71
+#define ARTURIA_3 76
+#define ARTURIA_4 77
+#define ARTURIA_5 93
+#define ARTURIA_6 18
+#define ARTURIA_7 19
+#define ARTURIA_8 16
+#define ARTURIA_SLIDE_1 82
+#define ARTURIA_SLIDE_2 83
+#define ARTURIA_SLIDE_3 85
+#define ARTURIA_SLIDE_4 17
