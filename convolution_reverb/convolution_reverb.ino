@@ -9,6 +9,7 @@
 DMAMEM float32_t fftout[MAX_PARTITIONS][512];
 DMAMEM float32_t maskgen[512];  // Scratchpad for mask generation
 
+#define knob A11
 
 void loadImpulseFromSD(const char *filename) {
   File file = SD.open(filename);
@@ -65,18 +66,20 @@ void loadImpulseFromSD(const char *filename) {
   Serial.println("IR processed and loaded into convolution engine.");
 }
 
-void callbackAudioGain(byte value) {
-  float32_t newValue = (value * (3.0 / 127.0));
+void callbackAudioGain(int value) {
+  float32_t newValue = (value * (3.0 / 1024.0));
   Serial.print("Inside callbackAudioGain: ");
   Serial.print(value);
   Serial.print(" | newValue: ");
   Serial.println(newValue);
-  // convolution1.audioGain(newValue);
+  // AudioNoInterrupts();
+  convolution1.audioGain(newValue);
+  // AudioInterrupts() ;
 }
 
 void setup() {
   Serial.begin(9600);
-  AudioMemory(500);  // High memory for partitions TODO: lower value
+  AudioMemory(150);  // High memory for partitions TODO: lower value
 
   sgtl5000_1.enable();
   sgtl5000_1.volume(0.8);  // Master Volume (0.0 - 1.0) - Output level (input is controlled)
@@ -96,7 +99,7 @@ void setup() {
   // Init Convolution Engine
   // begin(status, gain, fftout_ptr, num_partitions)
   // convolution1.begin(1, 0.05, (float32_t *)fftout, MAX_PARTITIONS);
-  convolution1.begin(1, 0.2, (float32_t *)fftout, MAX_PARTITIONS);
+  convolution1.begin(1, 0.1, (float32_t *)fftout, MAX_PARTITIONS);
   Serial.println("Uniformly Partitioned Convolution Initialized.");
 
   // Mixer Configuration (Input Select)
@@ -125,7 +128,11 @@ void setup() {
 unsigned long last_ram_print = 0;
 
 void loop() {
-
+int val = analogRead(knob);
+// Serial.print("Knob Value:");
+// Serial.println(val);
+// delay(10);
+callbackAudioGain(val);
 // #ifdef USE_USB_MIDI
 //   usbMIDI.read();
 // #else
